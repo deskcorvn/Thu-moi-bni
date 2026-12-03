@@ -1,5 +1,5 @@
 {
-  "_ghiChu": "Mọi thông tin hiển thị trên thư mời nằm ở file này. Nguồn: poster buổi kết nối số 441 (03/11/2026) và ảnh QR người vận hành gửi 31/10/2026; Ban điều hành, Ban Khách mời do người vận hành gửi 31/10/2026; liên kết Chapter: https://hqh.bni.vn/haiphong-quangninh-haiduong-bni-hd/vi-VN/index. Để trống gioBatDau thì trang không hiện giờ và không đếm ngược.",
+  "_ghiChu": "Mọi thông tin hiển thị trên thư mời nằm ở file này. Nguồn: poster buổi kết nối số 441 (03/11/2026) và ảnh QR người vận hành gửi 31/10/2026; Ban điều hành, Ban Khách mời do người vận hành gửi 31/10/2026; liên kết Chapter: https://hqh.bni.vn/haiphong-quangninh-haiduong-bni-hd/vi-VN/index. Để trống gioBatDau thì trang không hiện giờ và không đếm ngược. anhCongVao (ảnh cổng, Chủ tịch Lê Hồng Dương gửi 03/12/2026) hiện giữa địa chỉ và bản đồ; để mảng rỗng thì trang bỏ ảnh.",
   "tenMien": "https://thumoi-bnihd.giftytech.com/",
   "thuHop": 2,
   "gioBatDau": "07:00",
@@ -8,6 +8,7 @@
   "diaChi": "Khu 3, Phố Mai Ngô, Phường Hải Dương, Thành phố Hải Phòng",
   "diaDiemNgan": "Nhà hàng Scorpion, Phố Mai Ngô",
   "timBanDo": "Nhà hàng Scorpion Thế Giới Xanh, Phố Mai Ngô, Hải Dương",
+  "anhCongVao": ["cong-the-gioi-xanh.webp", "Cổng Thế Giới Xanh. Vào cổng, Anh/Chị đi theo biển BNI HD Welcome tới phòng họp BNI HD Chapter ở tầng 2."],
   "soDoanhNhan": "40+",
   "chuongTrinh": [
     ["07:00", "07:30", ["Giao lưu cà phê - Kết nối doanh nhân"]],

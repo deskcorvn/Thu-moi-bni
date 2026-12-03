@@ -14,6 +14,7 @@ await mkdir(`${RA}/anh`, { recursive: true });
 // Ảnh album giữ nguyên file gốc, không thu nhỏ hay nén lại (người vận hành yêu cầu giữ đúng chất lượng).
 // Riêng ảnh nền đầu trang nằm dưới lớp phủ đỏ nên thu về 1280 điểm ảnh cho trang mở nhanh.
 for (const [ten] of CH.album) await copyFile(`anh-goc/${ten}`, `${RA}/anh/${ten}`);
+if (CH.anhCongVao.length) await copyFile(`anh-goc/${CH.anhCongVao[0]}`, `${RA}/anh/${CH.anhCongVao[0]}`);
 await sharp(`anh-goc/${CH.anhNen}`).resize({ width: 1280 }).jpeg({ quality: 78, mozjpeg: true }).toFile(`${RA}/anh/nen.jpg`);
 
 // ---- Nhạc nền (thư mục nhac/), phát khi khách bấm "Mở thư mời" ----
@@ -106,6 +107,10 @@ const chuongTrinh = CH.chuongTrinh.length
   : "";
 // Mục thứ ba "tron-anh": hiện trọn ảnh (sơ đồ, poster) thay vì cắt cho đầy khung.
 const album = CH.album.map(([f, alt, kieu]) => `<figure${kieu ? ` class="${kieu}"` : ""}><img src="anh/${f}" alt="${thoat(alt)}" loading="lazy"></figure>`).join("\n      ");
+// Ảnh cổng vào, đặt giữa địa chỉ và bản đồ; bấm vào mở ảnh gốc để phóng to.
+const congVao = CH.anhCongVao.length
+  ? `    <figure class="cong-vao r"><a href="anh/${CH.anhCongVao[0]}" target="_blank" rel="noopener"><img src="anh/${CH.anhCongVao[0]}" alt="${thoat(CH.anhCongVao[1])}" loading="lazy"></a><figcaption>${thoat(CH.anhCongVao[1])}</figcaption></figure>\n`
+  : "";
 const dauTick = `<i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></i>`;
 const luuY = CH.luuY.length
   ? `      <div class="luu-y r"><p style="font-weight:700;color:var(--chu)">Lưu ý tham dự:</p><ul class="loi-ich">${CH.luuY.map((x) => `<li>${dauTick}${thoat(x)}</li>`).join("")}</ul></div>\n`
@@ -118,6 +123,7 @@ trang = trang
   .replace("{{CHUONG_TRINH}}", chuongTrinh)
   .replace("{{LUU_Y}}", luuY)
   .replace("{{ALBUM}}", album)
+  .replace("{{CONG_VAO}}", congVao)
   .replace("{{CAU_HINH_JSON}}", JSON.stringify(choBrowser).replace(/</g, "\\u003c"))
   .replace(/\{\{timBanDoUrl\}\}/g, encodeURIComponent(CH.timBanDo))
   .replace(/\{\{(\w+)\}\}/g, (_, k) => {
